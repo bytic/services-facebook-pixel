@@ -23,7 +23,7 @@ class EventProperties
     /**
      * @param $propertiesString
      *
-     * @return array|mixed|string|string[]|null
+     * @return string
      */
     protected static function buildEventProperties(AbstractEvent $event, $propertiesString)
     {
@@ -31,10 +31,7 @@ class EventProperties
         if (count($properties) < 1) {
             return $propertiesString;
         }
-        $propertiesString = json_encode($properties);
-        $propertiesString = preg_replace('/"([^"]+)"\s*:\s*/', '$1:', $propertiesString);
-
-        return $propertiesString;
+        return JavaScript::object($properties);
     }
 
     /**
@@ -46,7 +43,7 @@ class EventProperties
     {
         $eventId = $event->getEventId();
         if (!empty($eventId)) {
-            $properties .= ', {eventID: \'' . $eventId . '\'}';
+            $properties .= ', {eventID: ' . JavaScript::string($eventId) . '}';
         }
 
         return $properties;

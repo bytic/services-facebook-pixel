@@ -46,11 +46,11 @@ class ServerEventFactory
         $customData = new CustomData();
         $properties = $event->getProperties();
 
-        if ($properties['currency']) {
+        if (!empty($properties['currency'])) {
             $customData->setCurrency($properties['currency']);
         }
 
-        if ($properties['value']) {
+        if (!empty($properties['value'])) {
             $customData->setValue($properties['value']);
         }
         return $customData;

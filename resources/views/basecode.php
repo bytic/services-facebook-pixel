@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use ByTIC\FacebookPixel\FacebookPixel;
+use ByTIC\FacebookPixel\Renderer\Events\JavaScript;
 
 /** @var FacebookPixel $pixel */
 $pixel = $pixel ?? null;
@@ -33,13 +34,13 @@ if (!is_array($pixels) || count($pixels) < 1) {
     }(window, document, 'script',
         'https://connect.facebook.net/en_US/fbevents.js');
     <?php foreach ($pixels as $pixel) { ?>
-    fbq('init', '<?= $pixel->getPixelId(); ?>');
+    fbq('init', <?= JavaScript::string($pixel->getPixelId()); ?>);
     <?php } ?>
     fbq('track', 'PageView');
 </script>
 <noscript>
     <img height="1" width="1" style="display:none"
-         src="https://www.facebook.com/tr?id=<?= $pixel->getPixelId(); ?>&ev=PageView&noscript=1"/>
+         src="https://www.facebook.com/tr?id=<?= rawurlencode((string) $pixel->getPixelId()); ?>&ev=PageView&noscript=1"/>
 </noscript>
 <!-- DO NOT MODIFY -->
 <!-- End Facebook Pixel Code -->

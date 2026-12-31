@@ -16,6 +16,7 @@ abstract class TestCase extends \Bytic\Phpqa\PHPUnit\TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $_SESSION = [];
         FacebookPixel::instance(true);
     }
 

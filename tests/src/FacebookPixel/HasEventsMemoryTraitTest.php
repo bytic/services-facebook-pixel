@@ -9,6 +9,7 @@ use ByTIC\FacebookPixel\EventsFactory;
 use ByTIC\FacebookPixel\FacebookPixel;
 use ByTIC\FacebookPixel\FlashMemory\EventsMemory;
 use ByTIC\FacebookPixel\Tests\TestCase;
+use ByTIC\FacebookPixel\Utility\FacebookPixel as FacebookPixelFacade;
 
 /**
  * Class HasEventsMemoryTraitTest.
@@ -38,5 +39,31 @@ class HasEventsMemoryTraitTest extends TestCase
 
         self::assertStringContainsString("'trackSingle', '789', 'CompleteRegistration'", $html);
         self::assertStringContainsString("'trackSingle', '789', 'AddToCart'", $html);
+    }
+
+    public function testEveryPixelImportsItsOwnEvents()
+    {
+        (new EventsMemory('1'))->addEvent(EventsFactory::create('Lead'));
+        (new EventsMemory('2'))->addEvent(EventsFactory::create('Donate'));
+
+        FacebookPixelFacade::pixel('1');
+        FacebookPixelFacade::pixel('2');
+        $html = FacebookPixelFacade::render();
+
+        self::assertStringContainsString("'trackSingle', '1', 'Lead'", $html);
+        self::assertStringContainsString("'trackSingle', '2', 'Donate'", $html);
+        self::assertCount(2, FacebookPixelFacade::instance()->getPixelsEvents());
+
+        FacebookPixelFacade::render();
+        self::assertCount(2, FacebookPixelFacade::instance()->getPixelsEvents());
+    }
+
+    public function testIntegerPixelId()
+    {
+        $pixel = new FacebookPixel();
+        $pixel->setPixelId(789);
+        $pixel->addEvent(EventsFactory::create('Lead'));
+
+        self::assertStringContainsString("'trackSingle', '789', 'Lead'", $pixel->render());
     }
 }

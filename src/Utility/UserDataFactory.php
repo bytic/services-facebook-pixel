@@ -6,7 +6,6 @@ namespace ByTIC\FacebookPixel\Utility;
 
 use FacebookAds\Object\ServerSide\UserData;
 use FacebookAds\Object\ServerSide\Util;
-use Psr\Http\Message\RequestInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -28,7 +27,7 @@ class UserDataFactory
     }
 
     /**
-     * @param RequestInterface|Request $request
+     * @param Request $request
      */
     public static function fromRequest(Request $request, $data = []): UserData
     {

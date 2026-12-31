@@ -9,7 +9,11 @@ use ByTIC\FacebookPixel\FacebookPixelManager;
 
 /**
  * @method static void setAccessToken($accessToken)
- * @method static sendEvent(AbstractEvent $event)
+ * @method static void addEvent(AbstractEvent $event, $pixelId = null)
+ * @method static void addEventInMemory(AbstractEvent $event, $pixelId = null)
+ * @method static void sendEvent(AbstractEvent $event, $pixelId = null)
+ * @method static void sendEvents(AbstractEvent[] $events, $pixelId = null)
+ * @method static string render($options = null)
  * @method static string getAccessToken()
  * @method static void setTestEventCode($test_event_code)
  * @method static \ByTIC\FacebookPixel\FacebookPixel pixel($id = null)

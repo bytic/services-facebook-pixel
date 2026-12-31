@@ -17,12 +17,15 @@
   "require": {
     "php": "^8.0",
     "ext-json": "*",
-    "ext-openssl": "*",
-    "facebook/php-business-sdk": "^24.0"
+    "facebook/php-business-sdk": "^24.0 || ^25.0 || ^26.0 || ^27.0"
   },
   "require-dev": {
     "bytic/phpqatools": "^1.0",
-    "symfony/http-kernel": ">=5.0"
+    "guzzlehttp/guzzle": "^7.0",
+    "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0"
+  },
+  "suggest": {
+    "symfony/http-foundation": "To build the user data from a request with UserDataFactory::fromRequest()"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,

@@ -15,6 +15,11 @@ trait HasEventsMemoryTrait
     protected $memory = null;
 
     /**
+     * @var bool
+     */
+    protected $eventsImportedFromMemory = false;
+
+    /**
      * @param AbstractEvent $event
      */
     public function addEventInMemory($event)
@@ -24,15 +29,15 @@ trait HasEventsMemoryTrait
 
     public function importEventsFromMemory(): void
     {
-        static $imported = false;
-        if ($imported) {
+        if ($this->eventsImportedFromMemory) {
             return;
         }
+        $this->eventsImportedFromMemory = true;
+
         $events = $this->getEventsMemory()->getPrevious();
         foreach ($events as $event) {
             $this->addEvent($event);
         }
-        $imported = true;
     }
 
     /**

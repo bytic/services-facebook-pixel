@@ -6,6 +6,7 @@ declare(strict_types=1);
 use ByTIC\FacebookPixel\FacebookPixel;
 use ByTIC\FacebookPixel\Renderer\Events\EventProperties;
 use ByTIC\FacebookPixel\Renderer\Events\EventTrackingMethod;
+use ByTIC\FacebookPixel\Renderer\Events\JavaScript;
 
 $events = $events ?? [];
 ?>
@@ -16,7 +17,7 @@ $events = $events ?? [];
         function fbq_await() {
             if (typeof fbq === 'function') {
                 <?php foreach ($events as $event) { ?>
-                fbq(<?= EventTrackingMethod::for($event); ?>, '<?= $event->getEventName(); ?>', <?= EventProperties::for($event); ?>);
+                fbq(<?= EventTrackingMethod::for($event); ?>, <?= JavaScript::string($event->getEventName()); ?>, <?= EventProperties::for($event); ?>);
                 <?php } ?>
             } else {
                 setTimeout(fbq_await, 250);

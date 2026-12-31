@@ -20,7 +20,7 @@ class EventTrackingMethod
     public static function for(AbstractEvent $event): string
     {
         if ($event->hasPixelId()) {
-            return "'" . self::NAME_SINGLE . "', '" . $event->getPixelId() . "'";
+            return "'" . self::NAME_SINGLE . "', " . JavaScript::string($event->getPixelId());
         }
 
         return "'" . self::NAME . "'";
