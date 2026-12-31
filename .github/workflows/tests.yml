@@ -30,7 +30,7 @@ jobs:
       - run: composer update --no-interaction --prefer-dist --no-progress --with "facebook/php-business-sdk:${{ matrix.sdk }}" --with "symfony/http-foundation:${{ matrix.http-foundation }}"
       - run: vendor/bin/phpunit --no-coverage
 
-  # The development tools need PHP 8.3, so older versions are only checked for installation and syntax.
+  # The development tools need PHP 8.3, so the package is checked here without them.
   oldest-php:
     runs-on: ubuntu-latest
     steps:
@@ -40,5 +40,17 @@ jobs:
           php-version: '8.0'
           tools: composer:v2
           coverage: none
-      - run: composer update --no-dev --no-interaction --prefer-dist --no-progress
+      - run: composer config --unset require-dev
+      - run: composer update --no-interaction --prefer-dist --no-progress
       - run: find src resources -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: |
+          php -d error_reporting=-1 -r '
+            set_error_handler(function ($n, $message) { throw new Exception($message); });
+            require "vendor/autoload.php";
+            ByTIC\FacebookPixel\Utility\FacebookPixel::pixel("789");
+            $event = ByTIC\FacebookPixel\EventsFactory::createLead(["value" => 10]);
+            ByTIC\FacebookPixel\Utility\FacebookPixel::addEvent($event);
+            ByTIC\FacebookPixel\ServerSide\ServerEventFactory::fromEvent($event)->normalize();
+            $html = ByTIC\FacebookPixel\Utility\FacebookPixel::render();
+            exit(false === strpos($html, "{value:10}") ? 1 : 0);
+          '
