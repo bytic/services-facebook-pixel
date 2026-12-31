@@ -91,8 +91,7 @@ class EventRequestFactory
                     $this->onRejected
                 );
         } catch (Exception $exception) {
-//            var_dump($exception);
-//            die();
+            // Tracking must not break the page.
         }
     }
 }

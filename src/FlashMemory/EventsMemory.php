@@ -55,7 +55,9 @@ class EventsMemory
             if (is_array($data)) {
                 foreach ($data as $name => $serialized) {
                     $event = unserialize($serialized);
-                    $this->previous[$name] = $event;
+                    if ($event instanceof AbstractEvent) {
+                        $this->previous[$name] = $event;
+                    }
                 }
             }
             unset($_SESSION[static::$sessionKey][$this->pixelId]);

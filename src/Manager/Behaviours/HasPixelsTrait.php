@@ -24,7 +24,7 @@ trait HasPixelsTrait
      */
     public function pixel($id = null)
     {
-        if (isset($this->pixels[$id])) {
+        if (null !== $id && isset($this->pixels[$id])) {
             return $this->pixels[$id];
         }
 

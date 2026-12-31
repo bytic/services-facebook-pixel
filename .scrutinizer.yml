@@ -4,7 +4,7 @@ checks:
         duplication: true
 build:
     environment:
-        php: '7.4'
+        php: '8.3'
 tools:
     php_code_coverage:
         enabled: true

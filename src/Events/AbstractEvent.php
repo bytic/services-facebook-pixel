@@ -56,7 +56,7 @@ abstract class AbstractEvent
      */
     public function forPixel($pixelId): self
     {
-        $this->pixelId = $pixelId;
+        $this->pixelId = null === $pixelId ? null : (string) $pixelId;
 
         return $this;
     }
